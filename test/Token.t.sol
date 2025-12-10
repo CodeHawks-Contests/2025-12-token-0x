@@ -7,7 +7,11 @@ import {IERC20Errors} from "../src/ERC20.sol";
 
 contract TokenTest is Test {
     event Transfer(address indexed _from, address indexed _to, uint256 _value);
-    event Approval(address indexed _owner, address indexed _spender, uint256 _value);
+    event Approval(
+        address indexed _owner,
+        address indexed _spender,
+        uint256 _value
+    );
 
     Token public token;
 
@@ -111,7 +115,12 @@ contract TokenTest is Test {
 
         address receiver = makeAddr("receiver");
 
-        vm.expectRevert(abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(0)));
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IERC20Errors.ERC20InvalidReceiver.selector,
+                address(0)
+            )
+        );
         vm.prank(account);
         token.transfer(address(0), 50e18);
     }
@@ -125,7 +134,14 @@ contract TokenTest is Test {
         address receiver = makeAddr("receiver");
 
         vm.prank(account);
-        vm.expectRevert(abi.encodeWithSelector(IERC20Errors.ERC20InsufficientBalance.selector, account, 100e18, 101e18));
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IERC20Errors.ERC20InsufficientBalance.selector,
+                account,
+                100e18,
+                101e18
+            )
+        );
         token.transfer(receiver, 101e18);
     }
 
@@ -142,17 +158,34 @@ contract TokenTest is Test {
         assertEq(allowanceSpender, 50e18);
 
         vm.prank(spender);
-        vm.expectRevert(abi.encodeWithSelector(IERC20Errors.ERC20InsufficientAllowance.selector, spender, 50e18, 51e18));
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IERC20Errors.ERC20InsufficientAllowance.selector,
+                spender,
+                50e18,
+                51e18
+            )
+        );
         token.transferFrom(account, to, 51e18);
     }
 
     function test_mintRevert() public {
-        vm.expectRevert(abi.encodeWithSelector(IERC20Errors.ERC20InvalidReceiver.selector, address(0)));
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IERC20Errors.ERC20InvalidReceiver.selector,
+                address(0)
+            )
+        );
         token.mint(address(0), 50e18);
     }
 
     function test_burnRevert() public {
-        vm.expectRevert(abi.encodeWithSelector(IERC20Errors.ERC20InvalidSender.selector, address(0)));
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IERC20Errors.ERC20InvalidSender.selector,
+                address(0)
+            )
+        );
         token.burn(address(0), 50e18);
     }
 
@@ -160,7 +193,12 @@ contract TokenTest is Test {
         address account = makeAddr("account");
 
         vm.prank(account);
-        vm.expectRevert(abi.encodeWithSelector(IERC20Errors.ERC20InvalidSpender.selector, address(0)));
+        vm.expectRevert(
+            abi.encodeWithSelector(
+                IERC20Errors.ERC20InvalidSpender.selector,
+                address(0)
+            )
+        );
         token.approve(address(0), 0);
     }
 }

@@ -2,11 +2,15 @@
 pragma solidity ^0.8.24;
 
 import {Test} from "forge-std/Test.sol";
-import {Token2} from "./Token2.sol";
+import {Token2} from "./Token2-post-fix.sol";
 
 contract TokenTest is Test {
     event Transfer(address indexed _from, address indexed _to, uint256 _value);
-    event Approval(address indexed _owner, address indexed _spender, uint256 _value);
+    event Approval(
+        address indexed _owner,
+        address indexed _spender,
+        uint256 _value
+    );
 
     Token2 public token;
 
